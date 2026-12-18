@@ -71,6 +71,10 @@ Guardian represents my ability to transform original ideas into practical techni
 - Establish repeatable security validation processes.
 - Balance security, performance and operational efficiency.
 
+## Experimental Evidence
+
+[Experiment 01 — Comparative code-review benchmark (18 December 2026)](https://github.com/Lukson1908/cybersecurity_portfolio/blob/main/projects/guardian-benchmarks.md#experiment-01--comparative-code-review-benchmark) records a controlled synthetic comparison, with a CONDITIONAL GO outcome and explicit limitations. Further experiments are planned. Detailed engineering evidence remains private.
+
 ## Project Status
 
 Active development and validation within a private software environment.
