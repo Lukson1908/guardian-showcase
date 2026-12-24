@@ -22,15 +22,24 @@ The project addresses risks associated with AI-generated code through automated 
 ## Conceptual Security Workflow
 
 ```mermaid
-flowchart LR
-    A[Proposed code change] --> B[Automated security and quality checks]
-    B --> C[Testing and evidence review]
-    C --> D{Required approvals satisfied?}
-    D -->|No| E[Block or revise change]
-    D -->|Yes| F[Eligible for controlled integration]
+flowchart TD
+    A[Approved requirement] --> B[Risk assessment and plan]
+    B --> C[AI-assisted implementation]
+    C --> D{Guardian checks on changed code}
+    D -->|Block: evidence of a defect| C
+    D -->|Review required: cannot be proven safe| E[Independent semantic review]
+    D -->|Pass| F[CI: tests, static analysis, dependency audit]
+    E -->|Fail| C
+    E -->|Pass| F
+    F -->|Fail| C
+    F -->|Pass| G{Owner approval}
+    G -->|Rejected| C
+    G -->|Approved| H[Merge and deployment]
+    H --> I[Production verification and evidence record]
+    I -.->|Lessons and new regression tests| B
 ```
 
-This diagram illustrates the intended control flow at a high level, not the complete internal implementation.
+This diagram illustrates the intended control flow at a high level, not the complete internal implementation. Full technical enforcement of every step is not yet established.
 
 ## Technologies and Tools
 
@@ -73,11 +82,13 @@ Guardian represents my ability to transform original ideas into practical techni
 
 ## Experimental Evidence
 
-[Experiment 01 — Comparative code-review benchmark (18 December 2026)](https://github.com/Lukson1908/cybersecurity_portfolio/blob/main/projects/guardian-benchmarks.md#experiment-01--comparative-code-review-benchmark) records a controlled synthetic comparison, with a CONDITIONAL GO outcome and explicit limitations. Further experiments are planned. Detailed engineering evidence remains private.
+[Experiment 01 — Comparative code-review benchmark (18 December 2026)](https://github.com/Lukson1908/cybersecurity_portfolio/blob/main/projects/guardian-benchmarks.md#experiment-01--comparative-code-review-benchmark) records a controlled synthetic comparison, with a CONDITIONAL GO outcome and explicit limitations.
+
+[Guardian 2.3.0 release test (23 December 2026)](https://github.com/Lukson1908/cybersecurity_portfolio/blob/main/projects/guardian-benchmarks.md#23-december-2026--guardian-230-release-test) compares the new version with the previous one on unseen synthetic data. It identified more defects but failed two acceptance criteria, and was released under a documented owner exception. Further experiments are planned. Detailed engineering evidence remains private.
 
 ## Project Status
 
-Active development and validation within a private software environment.
+Active development and use within a private software environment. Current release: Guardian 2.3.0 (23 December 2026).
 
 ## Confidentiality
 
